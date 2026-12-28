@@ -2,38 +2,6 @@
 
 This repository contains the Educational World Model (EWM) experiments for QATD, MOOCCubeX and TalkMoves. Each task trains its own world model. The models share a filtering and transition architecture. The datasets do not share identities or learned parameters.
 
-## Reproduce the tables
-
-From the repository root, this command uses only the Python standard library. It aggregates the 51 archived per-seed scores and checks all 17 means and sample standard deviations at the displayed precision.
-
-```bash
-python -m ewm report --input results/seeds.csv --check results/summary.csv
-```
-
-The output is written to `report/`. This command checks the arithmetic. To compute scores from model predictions, run the evaluation commands below. The bundled [LaTeX rows](results/rows.tex) follow the column order in [summary.csv](results/summary.csv). Each row belongs in its dataset's table.
-
-### QATD · EWM greedy decoding
-
-| Test panel | Turns | BLEU | ROUGE-2 | ROUGE-L |
-|---|---:|---:|---:|---:|
-| All tutor turns | 4,334 | 2.852 ± 0.294 | 0.0553 ± 0.0015 | 0.1587 ± 0.0041 |
-| Tutor questions | 1,837 | 2.998 ± 0.615 | 0.0636 ± 0.0029 | 0.1736 ± 0.0061 |
-
-### MOOCCubeX · EWM extended
-
-| Cutoff | Recall | NDCG | MRR |
-|---|---:|---:|---:|
-| 10 | 0.8785 ± 0.0003 | 0.7768 ± 0.0014 | 0.7442 ± 0.0018 |
-| 20 | 0.9157 ± 0.0011 | 0.7863 ± 0.0015 | 0.7468 ± 0.0018 |
-
-### TalkMoves · EWM prior turns
-
-| Accuracy | Macro-F1 | Weighted F1 | Short macro-F1 | Long macro-F1 |
-|---:|---:|---:|---:|---:|
-| 0.8129 ± 0.0015 | 0.7276 ± 0.0037 | 0.8136 ± 0.0022 | 0.6586 ± 0.0036 | 0.6830 ± 0.0059 |
-
-Each TalkMoves seed combines three EWM models with different context lengths. The two QATD panels also have separate checkpoints. All summaries use seeds 17, 29 and 43 with sample SD across seeds.
-
 ## Installation
 
 The reference environment uses Python 3.12, PyTorch 2.8.0 with CUDA 12.8 and a single NVIDIA A40. Text training and evaluation use CUDA BF16. CPU execution is available through `--device cpu` for checks. Model training, inference precision and ranking reductions can vary across hardware and software versions.
@@ -70,8 +38,7 @@ Offline preparation checks file availability only. Training and evaluation check
 
 ## Train and evaluate
 
-Run each pair independently. Use a fresh checkpoint directory for training. Users with compatible EWM checkpoints can skip training and use the file layout in [PROTOCOL.md](PROTOCOL.md).
-
+Run each pair independently. Use a fresh checkpoint directory for training.
 ```bash
 python -m ewm train qatd
 python -m ewm evaluate qatd
@@ -82,7 +49,7 @@ python -m ewm evaluate talkmoves
 python -m ewm report --input runs --check results/summary.csv
 ```
 
-Use `--seeds 17` on a train or evaluate command for one seed. The report requires all three seeds for all four panels. Use `--data` and `--checkpoints` to change the root directories and `--output` to change the evaluation directory. Keep evaluation outputs local. They include per-user ranks and predicted class arrays in dataset order.
+Use `--data` and `--checkpoints` to change the root directories and `--output` to change the evaluation directory. Keep evaluation outputs local. They include per-user ranks and predicted class arrays in dataset order.
 
 The reference scores come from the original EWM runs. Checkpoint replay and training from initialization are separate tests. A fresh training run can differ. The report preserves the measured results and returns a nonzero status if the comparison fails.
 
