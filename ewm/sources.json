@@ -1,0 +1,49 @@
+{
+  "qatd": {
+    "file": "qatd.zip",
+    "url": "https://codeload.github.com/Eedi/qatd-2k-anonymous-clone/zip/ee65e4c1acb84f4921622cb5960382eb45f4314f"
+  },
+  "talkmoves": {
+    "file": "talkmoves.zip",
+    "url": "https://codeload.github.com/SumnerLab/TalkMoves/zip/869b9406de268ebab0f1b9a3bccde0b416b97290"
+  },
+  "mooccubex": {
+    "file": "mooccubex_user_video.json",
+    "url": "https://lfs.aminer.cn/misc/moocdata/data/mooccube2/relations/user-video.json"
+  },
+  "distilbert": {
+    "repo": "distilbert/distilbert-base-uncased",
+    "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "files": [
+      "model.safetensors",
+      "config.json",
+      "tokenizer_config.json",
+      "vocab.txt",
+      "tokenizer.json"
+    ]
+  },
+  "t5-small": {
+    "repo": "google-t5/t5-small",
+    "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+    "files": [
+      "model.safetensors",
+      "config.json",
+      "tokenizer_config.json",
+      "spiece.model",
+      "tokenizer.json",
+      "generation_config.json"
+    ]
+  },
+  "roberta-base": {
+    "repo": "FacebookAI/roberta-base",
+    "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "files": [
+      "config.json",
+      "merges.txt",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  }
+}

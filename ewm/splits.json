@@ -1,0 +1,28 @@
+{
+  "all": {
+    "counts": {
+      "train": 16004,
+      "test": 4334,
+      "valid": 1813
+    }
+  },
+  "questions": {
+    "counts": {
+      "train": 6469,
+      "test": 1837,
+      "valid": 768
+    }
+  },
+  "talkmoves": {
+    "counts": {
+      "train": 47414,
+      "valid": 5269,
+      "test-official": 7151
+    }
+  },
+  "mooccubex": {
+    "evaluated_users": 1891,
+    "training_chunks": 22458,
+    "catalog_size": 8041
+  }
+}
