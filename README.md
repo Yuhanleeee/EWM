@@ -4,7 +4,7 @@
 
 The **Educational World Model (EWM)** extends world modeling to the internal cognitive world of human learners, providing a unified framework for modeling cognitive dynamics and guiding educational decision-making. EWM bridges observable learning behaviors, latent cognitive states, and educational interventions by modeling how cognition evolves under different instructional actions. This enables educational AI to anticipate the potential consequences of alternative interventions and make informed decisions that balance expected learning gains against instructional costs.
 
-![EWM infers a learner’s cognitive state, forecasts behavior under candidate actions, selects a policy, and updates its belief. Three subfigures show the task-specific models.](assets/ewm-overview.pdf)
+![EWM infers a learner’s cognitive state, forecasts behavior under candidate actions, selects a policy, and updates its belief. Three subfigures show the task-specific models.](assets/EWM-framework.pdf)
 
 ## Experiments
 
